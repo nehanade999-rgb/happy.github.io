@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday 🎀</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffdde1, #ffb6f3, #c9b6ff);
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    /* Glow circle behind card */
+    .glow-circle {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #ff9ecd,
+        #ffc857,
+        #bde0fe,
+        #ffc8dd,
+        #ff9ecd
+      );
+      filter: blur(40px);
+      opacity: 0.5;
+      animation: spin 18s linear infinite;
+      z-index: -2;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .card {
+      position: relative;
+      width: 380px;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      border: 2px solid rgba(255, 176, 219, 0.9);
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.2),
+        0 0 25px rgba(255, 144, 208, 0.6);
+      overflow: hidden;
+    }
+
+    .small-text {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 6px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-size: 26px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      background: linear-gradient(120deg, #ff4d88, #ff8c42);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 0 0 12px rgba(255, 130, 180, 0.5);
+    }
+    .title span {
+      display: block;
+      font-size: 28px;
+    }
+
+    .emoji-line {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .message {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .from {
+      font-size: 13px;
+      color: #ff4d88;
+      font-weight: 600;
+      margin-top: 4px;
+      margin-bottom: 10px;
+    }
+
+    .from span {
+      font-size: 15px;
+    }
+
+    /* Name input area */
+    .name-input {
+      margin-top: 6px;
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .name-input input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      font-size: 13px;
+      border-radius: 999px;
+      border: 1px solid #ffb3d9;
+      outline: none;
+    }
+
+    .name-input button {
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff9ecd, #ff8c42);
+      color: #fff;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .name-input button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(255, 140, 66, 0.5);
+    }
+
+    .hint {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #999;
+    }
+
+    /* Hearts floating */
+    .heart {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: #ff4d88;
+      transform: rotate(45deg);
+      opacity: 0.8;
+      animation: floatUp 6s linear infinite;
+      z-index: -1;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #ff4d88;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -7px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -7px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* Balloons */
+    .balloons {
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 14px;
+      z-index: -1;
+    }
+
+    .balloon {
+      width: 32px;
+      height: 42px;
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .balloon:nth-child(1) {
+      background: #ff9ecd;
+      animation-delay: 0s;
+    }
+
+    .balloon:nth-child(2) {
+      background: #ffc857;
+      animation-delay: 0.8s;
+    }
+
+    .balloon:nth-child(3) {
+      background: #74c0fc;
+      animation-delay: 1.4s;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      width: 1px;
+      height: 20px;
+      background: #777;
+      transform: translateX(-50%);
+    }
+
+    @keyframes float {
+      0%,
+      100% {
+        transform: translate(-50%, 0);
+      }
+      50% {
+        transform: translate(-50%, -8px);
+      }
+    }
+
+    /* Stars */
+    .star {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: twinkle 3s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes twinkle {
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scale(0.9);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    /* ⭐ LINK BUTTON (sirf yeh naya add kiya hai) */
+    .open-btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 18px;
+      background: linear-gradient(135deg, #ff9ecd, #ff8c42);
+      color: white;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(255, 140, 66, 0.6);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 18px 18px;
+        border-radius: 20px;
+      }
+
+      .title {
+        font-size: 22px;
+      }
+
+      .title span {
+        font-size: 24px;
+      }
+
+      .emoji-line {
+        font-size: 20px;
+      }
+
+      .message {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .card {
+        padding: 20px 14px 16px;
+      }
+
+      .title {
+        font-size: 20px;
+      }
+
+      .title span {
+        font-size: 22px;
+      }
+
+      .message {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Glow -->
+  <div class="glow-circle"></div>
+
+  <!-- Stars -->
+  <div class="star" style="top:10%; left:15%; animation-delay:0s;"></div>
+  <div class="star" style="top:20%; right:15%; animation-delay:0.7s;"></div>
+  <div class="star" style="bottom:12%; left:25%; animation-delay:1.3s;"></div>
+  <div class="star" style="bottom:18%; right:20%; animation-delay:2s;"></div>
+
+  <!-- Hearts -->
+  <div class="heart" style="left:10%; bottom:-10%; animation-delay:0s;"></div>
+  <div class="heart" style="left:30%; bottom:-10%; animation-delay:1s;"></div>
+  <div class="heart" style="left:60%; bottom:-10%; animation-delay:2s;"></div>
+  <div class="heart" style="left:80%; bottom:-10%; animation-delay:3s;"></div>
+
+  <div class="card">
+    <div class="balloons">
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+      <div class="balloon"></div>
+    </div>
+
+    <div class="small-text">🎀 Special Birthday Wish 🎀</div>
+
+    <h1 class="title">
+      Happy Birthday
+      <span id="nameSpan">Hifza Api</span>
+    </h1>
+
+    <div class="emoji-line">🎉🎂✨🎁</div>
+
+    <p class="message">
+    Happy birthday hifza api allah tallah appko hamesha kush rakhein or lambi umer ata karein
+    or sare khushiyan dein ameen once again happy birthday to you. 💗
+    </p>
+
+    <p class="from">
+      From: <span>Neha 💕</span>
+    </p>
+
+    <div class="name-input">
+      <input
+        id="nameInput"
+        type="text"
+        placeholder=" (Hifza api)..."
+      />
+      <button id="setNameBtn">Set Name</button>
+    </div>
+
+    <p class="hint">
+      
+    </p>
+
+    <a href="index2.html" class="open-btn">Open Special Page 💖</a>
+
+  </div>
+
+  <script>
+    const nameInput = document.getElementById("nameInput");
+    const nameSpan = document.getElementById("nameSpan");
+    const btn = document.getElementById("setNameBtn");
+
+    function setName() {
+      var name = nameInput.value.trim();
+
+      if (name === "") {
+        nameSpan.textContent = "Hifza Api";
+        return;
+      }
+
+      // First letter capital
+      name = name.charAt(0).toUpperCase() + name.slice(1);
+
+      // Lowercase check WITHOUT .includes()
+      var lower = name.toLowerCase();
+
+      if (lower.indexOf("api") === -1) {
+        name = name + " Api";
+      }
+
+      nameSpan.textContent = name;
+    }
+
+    btn.addEventListener("click", setName);
+
+    nameInput.addEventListener("keyup", function (e) {
+      if (e.key === "Enter") {
+        setName();
+      }
+    });
+  </script>
+</body>
+</html>

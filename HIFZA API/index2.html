@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Hifza Api 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #ffdde1, #ffb6f3, #c9b6ff);
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    /* Animated bg gradient */
+    .bg-gradient {
+      position: fixed;
+      inset: -50%;
+      background: linear-gradient(135deg, #ffb6f3, #c9b6ff, #ffc8dd, #ffe6f7);
+      animation: moveBg 18s ease-in-out infinite alternate;
+      opacity: 0.8;
+      z-index: -3;
+    }
+
+    @keyframes moveBg {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-5%, -5%) scale(1.05); }
+    }
+
+    .glow-ring {
+      position: fixed;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        #ff9ecd,
+        #ffc857,
+        #bde0fe,
+        #ffc8dd,
+        #ff9ecd
+      );
+      filter: blur(50px);
+      opacity: 0.6;
+      animation: spin 20s linear infinite;
+      z-index: -2;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .wrap {
+      position: relative;
+      width: 420px;
+      max-width: 100%;
+      padding: 20px 16px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      border: 2px solid rgba(255, 176, 219, 0.9);
+      box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(255, 144, 208, 0.6);
+      padding: 22px 18px 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .tag {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 8px;
+    }
+
+    .main-title {
+      font-size: 24px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      background: linear-gradient(120deg, #ff4d88, #ff8c42);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      text-shadow: 0 0 12px rgba(255, 130, 180, 0.5);
+    }
+
+    .sub-title {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 12px;
+    }
+
+    /* ⭐ 4 pics grid */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 auto 14px;
+      max-width: 260px;
+    }
+
+    .photo-item {
+      position: relative;
+      padding: 3px;
+      border-radius: 18px;
+      background: conic-gradient(
+        from 0deg,
+        #ff9ecd,
+        #ffc857,
+        #bde0fe,
+        #caffbf,
+        #ff9ecd
+      );
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      animation: floatPic 6s ease-in-out infinite;
+    }
+
+    .photo-item:nth-child(2) { animation-delay: 0.8s; }
+    .photo-item:nth-child(3) { animation-delay: 1.4s; }
+    .photo-item:nth-child(4) { animation-delay: 2s; }
+
+    @keyframes floatPic {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .photo-inner {
+      border-radius: 14px;
+      overflow: hidden;
+      background:#fff;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Typing effect text */
+    .typing-wrap {
+      margin: 6px auto 12px;
+      max-width: 90%;
+      border-right: 2px solid #ff4d88;
+      white-space: nowrap;
+      overflow: hidden;
+      animation: typing 6s steps(40, end) infinite alternate,
+        caret 0.8s step-end infinite;
+      font-size: 13px;
+      color: #555;
+    }
+
+    @keyframes typing {
+      0% { width: 0; }
+      100% { width: 100%; }
+    }
+
+    @keyframes caret {
+      0%,100% { border-color: transparent; }
+      50% { border-color: #ff4d88; }
+    }
+
+    .message {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    .from {
+      font-size: 13px;
+      color: #ff4d88;
+      font-weight: 600;
+    }
+
+    /* Confetti dots */
+    .dot {
+      position: fixed;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: fall 7s linear infinite;
+      z-index: -1;
+    }
+
+    .dot:nth-child(1) { background: #ff9ecd; }
+    .dot:nth-child(2) { background: #ffc857; }
+    .dot:nth-child(3) { background: #74c0fc; }
+    .dot:nth-child(4) { background: #caffbf; }
+    .dot:nth-child(5) { background: #ffb6f3; }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(120vh); opacity: 0; }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .wrap { padding: 18px 10px; }
+      .card { padding: 18px 14px 16px; }
+
+      .main-title { font-size: 22px; }
+
+      .typing-wrap { font-size: 12px; }
+      .message { font-size: 12px; }
+
+      .photo-grid {
+        max-width: 230px;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="glow-ring"></div>
+
+  <!-- Confetti dots -->
+  <div class="dot" style="left:10%; animation-delay:0s;"></div>
+  <div class="dot" style="left:30%; animation-delay:1s;"></div>
+  <div class="dot" style="left:50%; animation-delay:2s;"></div>
+  <div class="dot" style="left:70%; animation-delay:3s;"></div>
+  <div class="dot" style="left:85%; animation-delay:4s;"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="tag">Birthday Special • For You</div>
+
+      <h1 class="main-title">My Pretty Hifza Api 💖</h1>
+      <div class="sub-title">
+         ✨
+      </div>
+
+      <!-- ⭐ 4 pics yahan aayengi -->
+      <div class="photo-grid">
+        <div class="photo-item">
+          <div class="photo-inner">
+            <img src="pics/IMG-20251113-WA0005.jpg" alt="Hifza Api 1">
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-inner">
+            <img src="pics/IMG-20251113-WA0007.jpg" alt="Hifza Api 2">
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-inner">
+            <img src="pics/IMG-20251113-WA0006.jpg" alt="Hifza Api 3">
+          </div>
+        </div>
+        <div class="photo-item">
+          <div class="photo-inner">
+            <img src="pics/IMG-20251113-WA0001.jpg" alt="Hifza Api 4">
+          </div>
+        </div>
+      </div>
+
+      <div class="typing-wrap">
+        happy birthday to happy to you hifza api
+      </div>
+
+      <p class="message">
+        Hope your day is filled with love, laughter, and lots of birthday cake. 💫
+        Sending you the happiest birthday wishes!. 💫
+        May all life's blessings be yours, on your birthday and always. 💫
+      </p>
+
+      <p class="from">
+        With lots of love, <br>
+        <b>Neha 💕</b>
+      </p>
+    </div>
+  </div>
+</body>
+</html>
